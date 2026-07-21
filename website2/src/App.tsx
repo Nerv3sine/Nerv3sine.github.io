@@ -120,10 +120,10 @@ function App() {
           <a href="https://www.google.com/" target="_blank" rel="noreferrer" aria-label="Software development work">
             <span className="discipline-icon" aria-hidden="true"><Terminal /></span>
           </a>
-          <a href="https://www.google.com/" target="_blank" rel="noreferrer" aria-label="Photography work">
+          <a href="https://www.instagram.com/jc_visionairy/" target="_blank" rel="noreferrer" aria-label="Photography work">
             <span className="discipline-icon" aria-hidden="true"><Camera /></span>
           </a>
-          <a href="https://www.google.com/" target="_blank" rel="noreferrer" aria-label="3D work">
+          <a href="https://www.instagram.com/project_cjs/" target="_blank" rel="noreferrer" aria-label="3D work">
             <span className="discipline-icon" aria-hidden="true"><Cube /></span>
           </a>
         </nav>
