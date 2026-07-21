@@ -152,6 +152,7 @@ function App() {
 
       <section className="hero" id="top">
         {/* <p className="eyebrow"><span>01</span> Hello, world</p> */}
+        <h2>Hey there!</h2>
         <h1>
           <div id='nameIntro'><div>I&apos;m</div><div id='nameDisp'>Jason Cai</div></div>
           <span className="editor-line">
