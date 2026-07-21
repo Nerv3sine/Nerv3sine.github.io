@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { MouseEvent } from 'react'
 import { Box as Cube, Camera, Terminal } from 'lucide-react'
 import cherryBlossoms from './assets/cherry_blossoms.webp'
 import trainRender from './assets/train_render.webp'
 import snapshotRender from './assets/snapshot_render.webp'
+import TriangleTransition from './TriangleTransition'
 import './App.css'
 
 const identities = [
@@ -26,9 +28,14 @@ const backgrounds = [
   }
 ]
 
+type TransitionState =
+  | { direction: 'cover'; destination: string }
+  | { direction: 'reveal' }
+
 function App() {
   const [cycle, setCycle] = useState(0)
   const [displayedText, setDisplayedText] = useState(identities[0])
+  const [transition, setTransition] = useState<TransitionState | null>(null)
   const textRef = useRef(identities[0])
 
   useEffect(() => {
@@ -82,6 +89,44 @@ function App() {
     return () => window.clearTimeout(timeout)
   }, [cycle])
 
+  useEffect(() => {
+    const revealAfterBackNavigation = (event: PageTransitionEvent) => {
+      if (!event.persisted) return
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setTransition(null)
+        return
+      }
+
+      setTransition({ direction: 'reveal' })
+    }
+
+    window.addEventListener('pageshow', revealAfterBackNavigation)
+    return () => window.removeEventListener('pageshow', revealAfterBackNavigation)
+  }, [])
+
+  const handleSoftwareLink = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+
+    if (transition) return
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.location.assign(event.currentTarget.href)
+      return
+    }
+
+    setTransition({ direction: 'cover', destination: event.currentTarget.href })
+  }
+
+  const finishTransition = useCallback(() => {
+    if (transition?.direction === 'cover') {
+      window.location.assign(transition.destination)
+      return
+    }
+
+    setTransition(null)
+  }, [transition])
+
   const activeBackground = cycle % backgrounds.length
 
   return (
@@ -117,7 +162,7 @@ function App() {
         </h1>
 
         <nav className="discipline-links" aria-label="Explore Jason's work">
-          <a href="https://www.google.com/" target="_blank" rel="noreferrer" aria-label="Software development work">
+          <a href="https://www.google.com/" onClick={handleSoftwareLink} aria-label="Software development work">
             <span className="discipline-icon" aria-hidden="true"><Terminal /></span>
           </a>
           <a href="https://www.instagram.com/jc_visionairy/" target="_blank" rel="noreferrer" aria-label="Photography work">
@@ -140,6 +185,10 @@ function App() {
           </a>
         </div>
       </footer>
+
+      {transition && (
+        <TriangleTransition direction={transition.direction} onComplete={finishTransition} />
+      )}
     </main>
   )
 }
