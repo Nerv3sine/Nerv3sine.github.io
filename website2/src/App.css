@@ -104,7 +104,7 @@ a {
     align-items: center;
     gap: 10px;
     margin: 0;
-    color: var(--muted);
+    color: var(--white);
     font-family: "Courier New", monospace;
     font-size: 0.68rem;
     letter-spacing: 0.12em;
