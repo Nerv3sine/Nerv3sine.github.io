@@ -108,8 +108,7 @@ function App() {
       <section className="hero" id="top">
         {/* <p className="eyebrow"><span>01</span> Hello, world</p> */}
         <h1>
-          <span>Hi!</span>
-          <div style={{display: "flex"}}><div>I&apos;m</div><div id='nameDisp'>Jason Cai</div></div>
+          <div id='nameIntro'><div>I&apos;m</div><div id='nameDisp'>Jason Cai</div></div>
           <span className="editor-line">
             <span className="editor-prefix" aria-hidden="true">›</span>
             <span className="changing-text" aria-live="polite">{displayedText}</span>
@@ -131,7 +130,7 @@ function App() {
       </section>
 
       <footer className="site-footer">
-        <p className="photo-credit">{backgrounds[activeBackground].label} <span>—</span> 0{activeBackground + 1} / 03</p>
+        <p className="photo-label"><p>{backgrounds[activeBackground].label}</p><div>-</div><span>0{activeBackground + 1} / 03</span></p>
         <div className="social-links">
           <a href="https://github.com/nerv3sine" target="_blank" rel="noreferrer" aria-label="Jason on GitHub">
             <svg aria-hidden="true" viewBox="0 0 19 19"><use href="/icons.svg#github-icon" /></svg>

@@ -70,8 +70,8 @@ a {
 }
 
 .background-grain {
-    opacity: 0.08;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
     pointer-events: none;
 }
 
@@ -156,6 +156,10 @@ h1 {
 h1>span:nth-child(2) {
     color: rgba(246, 247, 242, 0.58);
     font-weight: 400;
+}
+
+#nameIntro{
+    display: flex;
 }
 
 #nameDisp{
@@ -250,17 +254,25 @@ h1>span:nth-child(2) {
     padding-top: 20px;
 }
 
-.photo-credit {
+.photo-label {
     margin: 0;
     color: var(--muted);
     font-family: "Courier New", monospace;
     font-size: 0.67rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    display: flex;
 }
 
-.photo-credit span {
+.photo-label div{
+    padding-top: 10px;
+    display: block;
+    margin: 0px 8px;
     color: var(--green);
+}
+
+.photo-label span {
+    padding-top: 10px;
 }
 
 .social-links {
@@ -307,6 +319,18 @@ h1>span:nth-child(2) {
 }
 
 @media (max-width: 680px) {
+    #nameIntro{
+        display: block;
+    }
+
+    .photo-label div{
+        display: none;
+    }
+
+    #nameDisp{
+        margin-left: 0;
+    }
+
     .portfolio-shell {
         padding: 22px 20px 24px;
     }
@@ -344,9 +368,10 @@ h1>span:nth-child(2) {
         padding: 9px 6px;
     }
 
-    .photo-credit {
+    .photo-label {
         max-width: 170px;
         line-height: 1.5;
+        display: block;
     }
 }
 
