@@ -163,7 +163,7 @@ function App() {
         </h1>
 
         <nav className="discipline-links" aria-label="Explore Jason's work">
-          <a href="https://www.google.com/" onClick={handleSoftwareLink} aria-label="Software development work">
+          <a href="/developer.html" onClick={handleSoftwareLink} aria-label="Software development work">
             <span className="discipline-icon" aria-hidden="true"><Terminal /></span>
           </a>
           <a href="https://www.instagram.com/jc_visionairy/" target="_blank" rel="noreferrer" aria-label="Photography work">

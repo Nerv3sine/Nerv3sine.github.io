@@ -259,6 +259,12 @@ h1>span:nth-child(2) {
     pointer-events: auto;
 }
 
+.developer-page {
+    min-height: 100svh;
+    overflow: hidden;
+    background: #10150f;
+}
+
 .site-footer {
     border-top: 1px solid var(--line);
     padding-top: 20px;

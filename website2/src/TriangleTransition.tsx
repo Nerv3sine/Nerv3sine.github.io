@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 
 type Point = readonly [number, number]
 
@@ -12,16 +12,17 @@ type Triangle = {
 type TriangleTransitionProps = {
   direction: 'cover' | 'reveal'
   onComplete: () => void
+  animate?: boolean
 }
 
 const TOTAL_DURATION = 2000
 const TRIANGLE_DURATION = 520
 const MAX_DELAY = 1230
 
-function TriangleTransition({ direction, onComplete }: TriangleTransitionProps) {
+function TriangleTransition({ direction, onComplete, animate = true }: TriangleTransitionProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
     const settledCanvas = document.createElement('canvas')
@@ -137,8 +138,23 @@ function TriangleTransition({ direction, onComplete }: TriangleTransitionProps) 
 
       triangles.sort((first, second) => getAnimationDelay(first) - getAnimationDelay(second))
 
-      if (direction === 'reveal') {
+      if (direction === 'reveal' || !animate) {
         triangles.forEach((triangle) => paintTriangle(settledContext, triangle, 1))
+      }
+
+      if (!animate) {
+        context.clearRect(0, 0, animationWidth, animationHeight)
+        context.drawImage(
+          settledCanvas,
+          0,
+          0,
+          settledCanvas.width,
+          settledCanvas.height,
+          0,
+          0,
+          animationWidth,
+          animationHeight,
+        )
       }
     }
 
@@ -198,13 +214,13 @@ function TriangleTransition({ direction, onComplete }: TriangleTransitionProps) 
 
     sizeCanvas()
     window.addEventListener('resize', sizeCanvas)
-    animationFrame = window.requestAnimationFrame(draw)
+    if (animate) animationFrame = window.requestAnimationFrame(draw)
 
     return () => {
       window.removeEventListener('resize', sizeCanvas)
       window.cancelAnimationFrame(animationFrame)
     }
-  }, [direction, onComplete])
+  }, [animate, direction, onComplete])
 
   return <canvas ref={canvasRef} className="triangle-transition-canvas" aria-hidden="true" />
 }
