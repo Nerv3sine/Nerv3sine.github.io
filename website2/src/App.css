@@ -260,9 +260,119 @@ h1>span:nth-child(2) {
 }
 
 .developer-page {
+    position: relative;
+    isolation: isolate;
     min-height: 100svh;
     overflow: hidden;
-    background: #10150f;
+    background: #f5f6f4;
+}
+
+.developer-page .triangle-transition-canvas {
+    pointer-events: none;
+    animation: developer-triangles-fade 700ms ease 1s forwards;
+}
+
+@keyframes developer-triangles-fade {
+    to {
+        opacity: 0;
+    }
+}
+
+.developer-glass-row {
+    --developer-panel-width: clamp(180px, 28vw, 340px);
+    position: fixed;
+    z-index: 1;
+    left: 50%;
+    bottom: calc(var(--developer-panel-width) * -0.244);
+    display: flex;
+    align-items: end;
+    width: max-content;
+    transform: translateX(-50%);
+}
+
+.developer-glass-panel {
+    --glass-arrival-delay: 2.2s;
+    --glass-start-x: calc(-100vw - 120px);
+    --glass-start-y: 30px;
+    --glass-start-rotate: -5deg;
+    position: relative;
+    flex: 0 0 var(--developer-panel-width);
+    width: var(--developer-panel-width);
+    aspect-ratio: 0.82;
+    overflow: hidden;
+    border: 1px solid rgba(91, 137, 101, 0.38);
+    border-radius: clamp(15px, 2vw, 24px);
+    background:
+        radial-gradient(circle at 24% 18%, rgba(231, 236, 232, 0.78), transparent 36%),
+        linear-gradient(145deg, rgba(218, 225, 220, 0.62), rgba(137, 183, 147, 0.28)),
+        rgba(172, 194, 177, 0.24);
+    box-shadow:
+        -8px 18px 36px rgba(48, 72, 53, 0.16),
+        inset 0 1px 0 rgba(232, 236, 233, 0.86),
+        inset 1px 0 0 rgba(224, 230, 225, 0.58),
+        inset 0 -1px 0 rgba(74, 112, 82, 0.18);
+    opacity: 0;
+    transform: translate3d(var(--glass-start-x), var(--glass-start-y), 0) rotate(var(--glass-start-rotate));
+    backdrop-filter: blur(24px) saturate(118%) contrast(104%);
+    animation: developer-glass-arrive 2s cubic-bezier(0.4, 0, 0.2, 1) var(--glass-arrival-delay) both;
+}
+
+.developer-glass-panel + .developer-glass-panel {
+    margin-left: calc(var(--developer-panel-width) * -0.8);
+}
+
+.developer-glass-panel::before,
+.developer-glass-panel::after {
+    position: absolute;
+    border-radius: inherit;
+    content: "";
+}
+
+.developer-glass-panel::before {
+    inset: 0;
+    background:
+        linear-gradient(112deg, rgba(229, 233, 230, 0.52), transparent 27% 68%, rgba(155, 184, 161, 0.16)),
+        radial-gradient(circle at 78% 76%, rgba(114, 172, 126, 0.16), transparent 34%);
+}
+
+.developer-glass-panel::after {
+    inset: 1px;
+    border: 1px solid rgba(225, 231, 226, 0.42);
+}
+
+.developer-glass-panel:nth-child(1) {
+    z-index: 1;
+}
+
+.developer-glass-panel:nth-child(2) {
+    --glass-arrival-delay: 2.35s;
+    --glass-start-x: calc(-112vw - 160px);
+    --glass-start-y: -24px;
+    --glass-start-rotate: 4deg;
+    z-index: 2;
+}
+
+.developer-glass-panel:nth-child(3) {
+    --glass-arrival-delay: 2.5s;
+    --glass-start-x: calc(-124vw - 200px);
+    --glass-start-y: 46px;
+    --glass-start-rotate: -3deg;
+    z-index: 3;
+}
+
+.developer-glass-panel:nth-child(4) {
+    --glass-arrival-delay: 2.65s;
+    --glass-start-x: calc(-136vw - 240px);
+    --glass-start-y: -38px;
+    --glass-start-rotate: 6deg;
+    z-index: 4;
+}
+
+@keyframes developer-glass-arrive {
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
 }
 
 .site-footer {
